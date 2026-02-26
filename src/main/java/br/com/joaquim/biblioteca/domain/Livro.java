@@ -18,15 +18,6 @@ public class Livro {
         System.out.println("\n");
     }
 
-    @Override
-    public String toString() {
-        return "Livro{" +
-                "nome='" + nome + '\'' +
-                ", genero='" + genero + '\'' +
-                ", precoEmprestimo=" + precoEmprestimo +
-                '}';
-    }
-
     public String getNome() {
         return nome;
     }

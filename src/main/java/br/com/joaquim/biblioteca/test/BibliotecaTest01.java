@@ -9,8 +9,8 @@ import br.com.joaquim.biblioteca.domain.Pessoa;
 public class BibliotecaTest01 {
     public static void main(String[] args) {
         //teste para as classes Funcionario e Cliente.
-        Pessoa f1 = new Funcionario("Joaquim", "059.595.343-41", "17/06/2005", "Desenvolvedor", 3128);
-        Pessoa c1 = new Cliente("Pedro", "192.548.908-49", "28/02/2005");
+        Pessoa f1 = new Funcionario("Joaquim", "05959534341", "17/06/2005", "Desenvolvedor", 3128);
+        Pessoa c1 = new Cliente("Pedro", "19254890849", "28/02/2005");
 
         f1.imprimir();
         c1.imprimir();

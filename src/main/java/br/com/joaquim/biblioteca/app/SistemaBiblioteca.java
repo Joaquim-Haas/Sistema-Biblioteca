@@ -1,8 +1,5 @@
 package br.com.joaquim.biblioteca.app;
 
-import br.com.joaquim.biblioteca.domain.Cliente;
-import br.com.joaquim.biblioteca.domain.Funcionario;
-import br.com.joaquim.biblioteca.domain.Livro;
 import br.com.joaquim.biblioteca.repository.BibliotecaRepository;
 import br.com.joaquim.biblioteca.service.BibliotecaService;
 
@@ -63,12 +60,15 @@ public class SistemaBiblioteca {
                     break;
 
                 case 7:
+                    editarLivro(scan, service);
                     break;
 
                 case 8:
+                    editarCliente(scan, service);
                     break;
 
                 case 9:
+                    editarFuncionario(scan, service);
                     break;
 
                 case 10:
@@ -124,13 +124,22 @@ public class SistemaBiblioteca {
         System.out.println("Digite o nome do Cliente: ");
         String nomeCliente = Scan.nextLine();
 
-        System.out.println("Digite o CPF do Cliente: ");
-        String CpfCliente = Scan.nextLine();
+        String cpfCliente;
+        do {
+            System.out.println("Digite o CPF do Cliente: ");
+            cpfCliente = Scan.nextLine();
+            if(cpfCliente.length() > 11){
+                System.out.println("CPF INVALIDO, MAIOR QUE 11 CARACTERES. . .");
+            }
+            else if(cpfCliente.length() < 11){
+                System.out.println("CPF INVALIDO, MENOR QUE 11 CARACTERES. . .");
+            }
+        }while(cpfCliente.length() != 11);
 
         System.out.println("Data de nascimento do cliente (xx/xx/xxxx): ");
         String dataNascCliente = Scan.nextLine();
 
-        Service.cadastrarCliente(nomeCliente, CpfCliente, dataNascCliente);
+        Service.cadastrarCliente(nomeCliente, cpfCliente, dataNascCliente);
     }
 
     private static void cadastrarFuncionario(Scanner Scan, BibliotecaService Service){
@@ -140,8 +149,17 @@ public class SistemaBiblioteca {
         System.out.println("Digite o nome do Funcionario: ");
         String nomeFunc = Scan.nextLine();
 
-        System.out.println("Digite o CPF do Funcionario: ");
-        String cpfFunc = Scan.nextLine();
+        String cpfFunc;
+        do {
+            System.out.println("Digite o CPF do Funcionario: ");
+            cpfFunc = Scan.nextLine();
+            if(cpfFunc.length() > 11){
+                System.out.println("CPF INVALIDO, MAIOR QUE 11 CARACTERES. . .");
+            }
+            else if(cpfFunc.length() < 11){
+                System.out.println("CPF INVALIDO, MENOR QUE 11 CARACTERES. . .");
+            }
+        }while(cpfFunc.length() != 11);
 
         System.out.println("Data de nascimento do funcionario (xx/xx/xxxx): ");
         String dataNascFunc = Scan.nextLine();
@@ -155,7 +173,134 @@ public class SistemaBiblioteca {
         Service.cadastrarFuncionario(nomeFunc, cpfFunc, dataNascFunc, cargoFunc, salarioFunc);
     }
 
+    private static void editarLivro(Scanner Scan, BibliotecaService Service){
+        System.out.println("=-= EDITAR LIVRO =-=");
+
+        System.out.println("O que você deseja editar no livro?");
+        System.out.println("1 - Editar nome");
+        System.out.println("2 - Editar genero");
+        System.out.println("3 - Editar preco do emprestimo");
+        int escolha = Scan.nextInt();
+        Scan.nextLine();
+
+        System.out.println("Digite o nome do livro para editar: ");
+        String nomeLivroBusca = Scan.nextLine();
+
+        switch (escolha){
+            case 1:
+                System.out.println("Digite o novo Nome: ");
+                String novoNome = Scan.nextLine();
+                Service.editarLivro(escolha, nomeLivroBusca, novoNome);
+                break;
+
+            case 2:
+                System.out.println("Digite o novo genero");
+                String novoGenero = Scan.nextLine();
+                Service.editarLivro(escolha, nomeLivroBusca, novoGenero);
+                break;
+
+            case 3:
+                System.out.println("Digite o novo preco de emprestimo");
+                String novoValorEmp = Scan.nextLine();
+                Service.editarLivro(escolha, nomeLivroBusca, novoValorEmp);
+                break;
+
+            default:
+                System.out.println("Invalido, tente novamente do 1 ao 3. . .");
+        }
+    }
+
+    private static void editarCliente(Scanner Scan, BibliotecaService Service){
+        System.out.println("=-= EDITAR CLIENTE =-=");
+
+        System.out.println("O que você deseja editar no Cliente??");
+        System.out.println("1 - Editar nome");
+        System.out.println("2 - Editar cpf");
+        System.out.println("3 - Editar data de nascimento");
+        int escolha = Scan.nextInt();
+        Scan.nextLine();
+
+        System.out.println("Digite o CPF do cliente para editar: ");
+        String cpfClienteBusca = Scan.nextLine();
+
+        switch (escolha){
+            case 1:
+                System.out.println("Digite o novo Nome: ");
+                String novoNome = Scan.nextLine();
+                Service.editarCliente(escolha, cpfClienteBusca, novoNome);
+                break;
+
+            case 2:
+                System.out.println("Digite o novo CPF do cliente");
+                String novoCpfCliente = Scan.nextLine();
+                Service.editarCliente(escolha, cpfClienteBusca, novoCpfCliente);
+                break;
+
+            case 3:
+                System.out.println("Digite a nova data de nascimento do Cliente (xx/xx/xxxx): ");
+                String novoValorEmp = Scan.nextLine();
+                Service.editarCliente(escolha, cpfClienteBusca, novoValorEmp);
+                break;
+
+            default:
+                System.out.println("Invalido, tente novamente do 1 ao 3. . .");
+        }
+    }
+
+    private static void editarFuncionario(Scanner Scan, BibliotecaService Service){
+        System.out.println("=-= EDITAR FUNCIONARIO =-=");
+
+        System.out.println("O que você deseja editar no livro?");
+        System.out.println("1 - Editar nome");
+        System.out.println("2 - Editar cpf");
+        System.out.println("3 - Editar data de nasimento");
+        System.out.println("4 - Editar cargo");
+        System.out.println("5 - Editar salario");
+        int escolha = Scan.nextInt();
+        Scan.nextLine();
+
+        System.out.println("Digite o CPF do funcionario para editar: ");
+        String cpfFuncionarioBusca = Scan.nextLine();
+
+
+        switch (escolha){
+            case 1:
+                System.out.println("Digite o novo nome do funcionario: ");
+                String novoNome = Scan.nextLine();
+                Service.editarFuncionario(escolha, cpfFuncionarioBusca, novoNome);
+                break;
+
+            case 2:
+                System.out.println("Digite o novo CPF do funcionario: ");
+                String novoCpfFuncionario = Scan.nextLine();
+                Service.editarFuncionario(escolha, cpfFuncionarioBusca, novoCpfFuncionario);
+                break;
+
+            case 3:
+                System.out.println("Digite a nova data de nascimento do funcionario (xx/xx/xxxx): ");
+                String novaDataNasc = Scan.nextLine();
+                Service.editarFuncionario(escolha, cpfFuncionarioBusca, novaDataNasc);
+                break;
+
+            case 4:
+                System.out.println("Digite o novo cargo do funcionario: ");
+                String novoCargoFunc = Scan.nextLine();
+                Service.editarFuncionario(escolha, cpfFuncionarioBusca, novoCargoFunc);
+                break;
+
+            case 5:
+                System.out.println("Digite o novo salario do funcionario: ");
+                String novoSalarioFunc = Scan.nextLine();
+                Service.editarFuncionario(escolha, cpfFuncionarioBusca, novoSalarioFunc);
+                break;
+
+            default:
+                System.out.println("Invalido, tente novamente do 1 ao 3. . .");
+        }
+    }
+
     private static void deletarCliente(Scanner Scan, BibliotecaService Service){
+        System.out.println("=-= DELETAR CLIENTE =-=");
         System.out.println("Digite o CPF do cliente que deseja excluir: ");
         String cpfExcluirC = Scan.nextLine();
 
@@ -170,6 +315,7 @@ public class SistemaBiblioteca {
     }
 
     private static void deletarFuncionario(Scanner Scan, BibliotecaService Service){
+        System.out.println("=-= DELETAR FUNCIONARIO =-=");
         System.out.println("Digite o CPF do funcionario que deseja excluir: ");
         String cpfExcluirF = Scan.nextLine();
 
@@ -184,6 +330,7 @@ public class SistemaBiblioteca {
     }
 
     private static void deletarLivro(Scanner Scan, BibliotecaService Service){
+        System.out.println("=-= DELETAR LIVRO =-=");
         System.out.println("Digite o nome do livro que deseja excluir: ");
         String livroNomeExcluir = Scan.nextLine();
 
@@ -198,7 +345,8 @@ public class SistemaBiblioteca {
     }
 
     private static void deletarTudo(Scanner Scan, BibliotecaService Service){
-        System.out.println("VOCÊ REALMENTE DESEJA EXCLUIR TUDO?");
+        System.out.println("=-= EXCLUSÃO GERAL =-=");
+        System.out.println("VOCÊ REALMENTE DESEJA EXCLUIR TUDO???");
         System.out.println("1 PARA SIM\n2 PARA NÃO");
         int decisao = Scan.nextInt();
 

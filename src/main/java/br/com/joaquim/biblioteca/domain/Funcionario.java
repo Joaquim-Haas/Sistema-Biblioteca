@@ -11,14 +11,6 @@ public class Funcionario extends Pessoa{
     }
 
     @Override
-    public String toString() {
-        return "Funcionario{" +
-                "cargo='" + cargo + '\'' +
-                ", salario=" + salario +
-                '}';
-    }
-
-    @Override
     public void imprimir(){
         super.imprimir();
         System.out.println("Cargo : " + this.cargo);

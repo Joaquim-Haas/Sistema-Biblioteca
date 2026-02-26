@@ -131,5 +131,30 @@ public class BibliotecaRepository { //Sistema que adiciona,edita e exclui com tu
         return false;
     }
 
+    public Livro buscaLivroPorNome(String buscaLivro){
+        for(int i = 0; i < livroCont; i++){
+            if(livros[i].getNome().equals(buscaLivro)){
+                return livros[i];
+            }
+        }
+        return null;
+    }
 
+    public Cliente buscaClientePorCpf(String buscaClienteCpf){
+        for(int i = 0; i < clieCont; i++){
+            if(clientes[i].getCpf().equals(buscaClienteCpf)){
+                return clientes[i];
+            }
+        }
+        return null;
+    }
+
+    public Funcionario buscaFuncionarioPorCpf(String buscaFuncCpf){
+        for(int i = 0; i < funcCont; i++){
+            if(funcionarios[i].getCpf().equals(buscaFuncCpf)){
+                return funcionarios[i];
+            }
+        }
+        return null;
+    }
 }
