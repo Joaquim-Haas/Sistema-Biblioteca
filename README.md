@@ -23,6 +23,6 @@ O código foi refatorado para seguir boas práticas de divisão de responsabilid
 - [x] Cadastro e Listagem.
 - [x] Exclusão com reordenação de array.
 - [x] Refatoração para Service Pattern.
-- [ ] Edição de dados.
+- [x] Edição de dados.
 
 ---
