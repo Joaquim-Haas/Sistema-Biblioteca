@@ -1,6 +1,6 @@
 # 📚 Sistema de Biblioteca 
 
-Projeto de um sistema de gerenciamento de biblioteca desenvolvido em **Java**, focado em aplicar conceitos de Programação Orientada a Objetos (POO) e organização em camadas.
+Projeto de um sistema de gerenciamento de biblioteca desenvolvido em **Java**, focado em aplicar conceitos de Programação Orientada a Objetos (POO) e organização em camadas que aprendi com a playlist do DevDojo.
 
 ## 🚀 O que o sistema faz?
 Atualmente, o sistema permite o cadastro, listagem e exclusão de:
@@ -16,7 +16,7 @@ O código foi refatorado para seguir boas práticas de divisão de responsabilid
 * **Main**: Interface de usuário via terminal.
 
 ## 🛠️ Tecnologias
-* Java JDK 17+
+* Java JDK 21+
 * Git/SSH para controle de versão.
 
 ## 📝 Status
@@ -25,4 +25,13 @@ O código foi refatorado para seguir boas práticas de divisão de responsabilid
 - [x] Refatoração para Service Pattern.
 - [x] Edição de dados.
 
----
+## 🔃 Como obter o projeto
+
+Você pode baixar o código fonte ou clonar o repositório diretamente:
+
+> ### 📥 [Clique aqui para baixar o .zip](https://github.com/Joaquim-Haas/Sistema-Biblioteca/archive/refs/heads/main.zip)
+
+### 💻 Clonando via Terminal
+```bash
+git clone [https://github.com/Joaquim-Haas/Sistema-Biblioteca.git](https://github.com/Joaquim-Haas/Sistema-Biblioteca.git)
+```
