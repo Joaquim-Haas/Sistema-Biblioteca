@@ -175,4 +175,10 @@ public class BibliotecaService {
         }
         return bibliotecaRepo.excluirFuncionarioPorCpf(Cpf);
     }
+
+    public boolean deletarTudo(){
+         System.out.println("Limpando base de dados. . .");
+
+         return bibliotecaRepo.deletarTudo();
+    }
 }

@@ -344,7 +344,7 @@ public class BibliotecaTest05 {
             return;
         }
         else{
-            //Service.deletarTudo();
+            Service.deletarTudo();
         }
 
     }

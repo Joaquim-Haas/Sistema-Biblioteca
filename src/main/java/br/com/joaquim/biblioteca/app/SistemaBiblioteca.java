@@ -355,8 +355,14 @@ public class SistemaBiblioteca {
             return;
         }
         else{
-            //Service.deletarTudo();
-        }
+            boolean deletarTudo = Service.deletarTudo();
 
+            if(deletarTudo){
+                System.out.println("Dados do sistema inteiro foi deletado. . .");
+            }
+            else{
+                System.out.println("ERRO, exclusão de dados não foi possivel. . .");
+            }
+        }
     }
 }

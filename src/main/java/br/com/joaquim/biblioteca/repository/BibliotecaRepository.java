@@ -131,6 +131,18 @@ public class BibliotecaRepository { //Sistema que adiciona,edita e exclui com tu
         return false;
     }
 
+    public boolean deletarTudo(){
+        this.livros = new Livro[100];
+        this.clientes = new Cliente[50];
+        this.funcionarios = new Funcionario[10];
+
+        this.livroCont = 0;
+        this.clieCont = 0;
+        this.funcCont = 0;
+
+        return true;
+    }
+
     public Livro buscaLivroPorNome(String buscaLivro){
         for(int i = 0; i < livroCont; i++){
             if(livros[i].getNome().equals(buscaLivro)){
